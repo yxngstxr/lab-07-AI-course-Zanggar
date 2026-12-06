@@ -1,9 +1,4 @@
 # DECOMPOSITION — the task in named parts, before any code
-<!-- STUDENT: replace -->
-
-Replace this whole template with your own text. Delete the line above (the `STUDENT: replace`
-marker) once you have, and delete these instructions and the guiding questions too. Keep the
-numbered headings. Which dimension each section is graded against is in the README.
 
 **Commit this file to your fork before you touch the notebook.** The commit order is part of the
 evidence: this document is meant to be written *before* any code, from the task as the README states it.
