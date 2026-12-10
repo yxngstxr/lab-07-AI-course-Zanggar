@@ -39,7 +39,7 @@ Part 4c removes part of this difference by giving the sweep and Q-learning the s
 between V and the optimal V* by at least a factor γ = 0.95. So V must converge, and the greedy policy of the
 converged V is optimal for exactly the problem the scoring rule measures (endless shop, γ = 0.95). I
 expected zero regret, and the run confirmed it on both shops: 386 sweeps (25,476 backups) on the lecture
-shop, 24,354 backups on the fee shop, 0 days, about 0.03 s. Because the factor is 0.95, each sweep removes
+shop, 24,354 backups on the fee shop, 0 days, 0.03–0.09 s. Because the factor is 0.95, each sweep removes
 only 5 % of the error, which is why hundreds of sweeps are needed even for 11 states.
 *Where it stops applying:* it needs P and R. If the demand distribution given to it is wrong, or demand
 changes over time, it is still "optimal", but for the wrong shop, and its policy would score below the
@@ -85,17 +85,17 @@ the notebook top to bottom. The functions are deterministic given the seed.
  
 | route | score mean | sd | regret mean | days | backups | sec/run |
 |---|---|---|---|---|---|---|
-| order-up-to sweep | 8,460.2 | 0.0 | 0.0 | 33,000 | 0 | 0.63 |
+| order-up-to sweep | 8,460.2 | 0.0 | 0.0 | 33,000 | 0 | 0.81 |
 | value iteration | 8,460.2 | – | 0.0 | 0 | 25,476 | 0.03 |
-| Q-learning | 8,421.0 | 41.5 (min 8,341.5, max 8,460.2) | 39.2 | 100,000 | 100,000 | 4.87 |
+| Q-learning | 8,421.0 | 41.5 (min 8,341.5, max 8,460.2) | 39.2 | 100,000 | 100,000 | 4.56 |
  
 **Fee shop (K = 400), Part 4b** (optimum 4,568.7):
  
 | route | score mean | sd | regret mean | days | backups | sec/run |
 |---|---|---|---|---|---|---|
-| order-up-to sweep | 1,704.2 | 0.0 | 2,864.5 | 33,000 | 0 | 0.62 |
-| value iteration | 4,568.7 | – | 0.0 | 0 | 24,354 | 0.03 |
-| Q-learning | 4,536.9 | 31.2 (min 4,467.1, max 4,568.7) | 31.8 | 100,000 | 100,000 | 4.64 |
+| order-up-to sweep | 1,704.2 | 0.0 | 2,864.5 | 33,000 | 0 | 0.82 |
+| value iteration | 4,568.7 | – | 0.0 | 0 | 24,354 | 0.09 |
+| Q-learning | 4,536.9 | 31.2 (min 4,467.1, max 4,568.7) | 31.8 | 100,000 | 100,000 | 4.68 |
  
 **Equal budgets of days, fee shop (K = 400), Part 4c**, regret over 10 seeds:
  
@@ -128,8 +128,8 @@ the ten seeds (sd, min, max) shows how far one run can be trusted.
 costs (which a manager always knows) and the demand distribution (which can be estimated from past
 sales records). For this manager value iteration is best on every measure I took. On the fee shop it reaches
 regret 0.0, while Q-learning has mean regret 31.8 (sd 31.2, worst seed 101.6) and the sweep 2,864.5. It does so with
-**0 days** of experience, against 100,000 for Q-learning and 33,000 for the sweep, in about 0.03 s
-of computing, against 4.64 s and 0.62 s. For a real shop a day of experience costs a real day, and for
+**0 days** of experience, against 100,000 for Q-learning and 33,000 for the sweep, in 0.09 s
+of computing, against 4.68 s and 0.82 s. For a real shop a day of experience costs a real day, and for
 Q-learning it also costs money, because one day in five is a random order. Value iteration needs no such days.
  
 **For a manager who knows only the days that have passed** (no reliable demand model), I recommend
@@ -191,4 +191,5 @@ I used **Claude** (Anthropic, via the claude.ai app) in this assignment for the 
   checked that every number appears in my notebook output and `results.json`, and edited the text.
 - **Choices I made myself:** the fee K = 400 and running the notebook in Colab. All numbers come from my
   own run. No other AI tools were used.
+ 
  
